@@ -114,6 +114,8 @@ def train_model(args, train_dataloader, val_dataloader=None):
 
 def main(args):
 
+    os.makedirs(args.save_dir, exist_ok=True)
+
     # train_dir = "../data/datasets/pouring_dataset/"
     train_dataset = TransparentPouringSegmentationDataset(args.train_data_dir, img_size=(150, 300), transform=None)
     train_dataloader = DataLoader(train_dataset, batch_size=4, shuffle=True, num_workers=4)

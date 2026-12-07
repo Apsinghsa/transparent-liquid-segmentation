@@ -211,7 +211,7 @@ def test_model(test_dir, modelFileDir, args):
         stacked_img = np.hstack([rgbImage, 
                                  cv2.cvtColor(maskThresholded, cv2.COLOR_GRAY2BGR), 
                                  cv2.cvtColor(GTMask, cv2.COLOR_GRAY2BGR)])            
-        cv2.imwrite(os.path.join("../results", "stacked_results_" + files[i].split(".")[0].split("_")[1] + ".jpg"), stacked_img)
+        cv2.imwrite(os.path.join(args.results_dir, "stacked_results_" + files[i].split(".")[0].split("_")[1] + ".jpg"), stacked_img)
 
     print("AvgIoU: ", iou_sum/i)
     return iou_sum, img_counter
