@@ -1,8 +1,17 @@
-# dataset
+# Local datasets and archives
 contrastive-unpaired-translation/datasets/pouring/
 Segment_Transparent_Objects/demo/
-data/
+/data/
+/pouring_datasets_ICRA_2022/
+/*.tar
+/*.tar.*
+/*.zip
+
+# Local training and evaluation outputs
 logs/
+/checkpoints/
+/saved_models/
+/results/
 
 # images
 *.jpg
@@ -119,6 +128,7 @@ celerybeat.pid
 # Environments
 .env
 .venv
+/.venv-*/
 env/
 venv/
 ENV/

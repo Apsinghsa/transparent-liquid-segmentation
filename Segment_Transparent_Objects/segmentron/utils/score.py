@@ -115,7 +115,7 @@ class SegmentationMetric(object):
 def batch_pix_accuracy(output, target):
     """PixAcc"""
     # inputs are numpy array, output 4D, target 3D
-    predict = torch.argmax(output.long(), 1) + 1
+    predict = torch.argmax(output, 1) + 1
     target = target.long() + 1
 
     '''do not care background'''
@@ -137,20 +137,21 @@ def batch_mae(output, target):
     return mae
 
 def batch_ber(output, target, class_ids=[1,2]):
-    predict = torch.argmax(output.long(), 1)
+    predict = torch.argmax(output, 1)
     target = target.long()
     bers = torch.zeros(3)
     bers_count = torch.zeros(3)
     bers_count[0] = 1
 
     for class_id in class_ids:
-        valid = target == class_id
-        if valid.sum() == 0:
+        positive = target == class_id
+        predicted_positive = predict == class_id
+        N_p = positive.sum()
+        N_n = (~positive).sum()
+        if N_p == 0 or N_n == 0:
             continue
-        N_p = torch.sum(target == class_id)
-        N_n = torch.sum(target != class_id)
-        TP = torch.sum((predict == target) * valid)
-        TN = torch.sum((predict == target) * (1 - valid))
+        TP = (predicted_positive & positive).sum()
+        TN = (~predicted_positive & ~positive).sum()
 
         N_p = N_p.float(); N_n = N_n.float(); TP = TP.float(); TN = TN.float()
         ber = 1 - 1/2 * (TP / N_p + TN / N_n)

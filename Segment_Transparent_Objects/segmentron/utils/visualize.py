@@ -1,3 +1,4 @@
+from copy import deepcopy
 import os
 import logging
 import numpy as np
@@ -36,7 +37,8 @@ def print_iou(iu, mean_pixel_acc, class_names=None, show_no_back=False):
 def show_flops_params(model, device, input_shape=[1, 3, 512, 512]):
     #summary(model, tuple(input_shape[1:]), device=device)
     input = torch.randn(*input_shape).to(torch.device(device))
-    flops, params = profile(model, inputs=(input,), verbose=False)
+    # THOP can leave CPU buffers on the model, which breaks NCCL broadcasts.
+    flops, params = profile(deepcopy(model), inputs=(input,), verbose=False)
 
     logging.info('{} flops: {:.3f}G input shape is {}, params: {:.3f}M'.format(
         model.__class__.__name__, flops / 1000000000, input_shape[1:], params / 1000000))

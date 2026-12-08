@@ -98,6 +98,8 @@ cfg.SOLVER.LOSS_NAME = ''
 ########################## test config ###########################################
 # val/test model path
 cfg.TEST.TEST_MODEL_PATH = ''
+# dataset split used by the TransLab evaluator
+cfg.TEST.SPLIT = 'test'
 # test batch size
 cfg.TEST.BATCH_SIZE = 1
 # eval crop size

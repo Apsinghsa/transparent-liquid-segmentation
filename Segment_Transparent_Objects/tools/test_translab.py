@@ -39,20 +39,12 @@ class Evaluator(object):
             transforms.Normalize(cfg.DATASET.MEAN, cfg.DATASET.STD),
         ])
 
-        # test dataloader
+        # evaluation dataloader
         val_dataset = get_segmentation_dataset(cfg.DATASET.NAME,
-                                               split='test',
+                                               split=cfg.TEST.SPLIT,
                                                mode='val',
                                                transform=input_transform,
                                                base_size=cfg.TRAIN.BASE_SIZE)
-
-        # validation dataloader
-        # val_dataset = get_segmentation_dataset(cfg.DATASET.NAME,
-        #                                        split='validation',
-        #                                        mode='val',
-        #                                        transform=input_transform,
-        #                                        base_size=cfg.TRAIN.BASE_SIZE)
-
 
         val_sampler = make_data_sampler(val_dataset, shuffle=False, distributed=args.distributed)
         val_batch_sampler = make_batch_data_sampler(val_sampler, images_per_batch=cfg.TEST.BATCH_SIZE, drop_last=False)
