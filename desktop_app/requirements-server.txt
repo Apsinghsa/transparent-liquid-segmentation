@@ -1,0 +1,11 @@
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+Pillow>=11,<14
+PyYAML>=6,<7
+six>=1.16,<2
+tqdm>=4,<5
+requests>=2,<3
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1

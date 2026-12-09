@@ -1,0 +1,8 @@
+# Locally staged model weights and inference runtime
+/liquid_level/_runtime/
+/ssh-defaults.json
+
+# Bundled control icons
+!/liquid_level/assets/chevron-*.png
+
+/liquid_level/_offline_models/
