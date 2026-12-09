@@ -144,6 +144,8 @@ not weights. No `16.pth` on GitHub releases, no Hugging Face mirror, nothing.
 **It doesn't matter:** the dataset archive ships the TransLab cup masks already computed
 (`<video>_cup_masks/*.png`), so the cup-segmentation stage can be skipped entirely.
 
+See the [desktop app guide](desktop_app/README.md) for live acquisition, GPU service setup, and replay.
+
 ### 6.2 `requirements.txt` is unusable on a modern stack
 
 - `pkg_resources==0.0.0` — not a real release, pip errors immediately
